@@ -41,3 +41,6 @@ yarn-error.*
 /android
 
 *.keystore
+
+# Release signing key (back up separately, never commit)
+/credentials/

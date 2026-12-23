@@ -22,7 +22,8 @@
         "android.permission.WRITE_EXTERNAL_STORAGE",
         "android.permission.SYSTEM_ALERT_WINDOW",
         "android.permission.RECORD_AUDIO"
-      ]
+      ],
+      "versionCode": 1
     },
     "web": {
       "favicon": "./assets/favicon.png"
@@ -109,7 +110,8 @@
         {
           "color": "#1F4E79"
         }
-      ]
+      ],
+      "./plugins/withReleaseSigning"
     ],
     "owner": "rudij"
   }
