@@ -47,6 +47,12 @@ export async function scheduleClockOutReminder(reminder) {
   }
 }
 
+/** Schedule or cancel today's reminder to match today's entry and the current settings. */
+export async function syncTodayReminder(todayEntry, reminder) {
+  if (todayEntry?.start && !todayEntry?.end) await scheduleClockOutReminder(reminder);
+  else await cancelClockOutReminder();
+}
+
 export async function cancelClockOutReminder() {
   try {
     await Notifications.cancelScheduledNotificationAsync(ID);

@@ -4,8 +4,8 @@ import Constants from 'expo-constants';
 import { colors, fonts, spacing } from '../../theme';
 import { Button, Card, Chips, Divider, Field, Label, Muted, Screen, TimeButton } from '../../ui';
 import { useStore } from '../../store';
-import { DAY_NAMES, formatDuration, spanMinutes } from '../../lib/time';
-import { cancelClockOutReminder, requestReminderPermission } from '../../lib/reminders';
+import { dateKey, DAY_NAMES, formatDuration, spanMinutes } from '../../lib/time';
+import { requestReminderPermission, syncTodayReminder } from '../../lib/reminders';
 import { pickBackup, shareBackup } from '../../lib/backup';
 import BroughtForward from '../../components/BroughtForward';
 
@@ -22,7 +22,7 @@ function Toggle({ title, sub, value, onValueChange }) {
 }
 
 export default function Settings() {
-  const { settings, saveSettings, exportData, importData } = useStore();
+  const { settings, entries, saveSettings, exportData, importData } = useStore();
   const [profile, setProfile] = useState(settings.profile);
   const dirty = JSON.stringify(profile) !== JSON.stringify(settings.profile);
   const set = (k) => (v) => setProfile((p) => ({ ...p, [k]: v }));
@@ -37,6 +37,12 @@ export default function Settings() {
     update({ schedule });
   }
 
+  // Saving the reminder also (re)schedules today's, if she is clocked in but not out.
+  function setReminder(reminder) {
+    update({ reminder });
+    syncTodayReminder(entries[dateKey()], reminder);
+  }
+
   async function toggleReminder(enabled) {
     if (enabled) {
       const ok = await requestReminderPermission();
@@ -44,10 +50,8 @@ export default function Settings() {
         Alert.alert('Notifications are off', 'Allow notifications for Overtime Log in your phone settings to get reminders.');
         return;
       }
-    } else {
-      cancelClockOutReminder();
     }
-    update({ reminder: { ...settings.reminder, enabled } });
+    setReminder({ ...settings.reminder, enabled });
   }
 
   async function backup() {
@@ -142,7 +146,7 @@ export default function Settings() {
           onValueChange={toggleReminder}
         />
         {settings.reminder.enabled ? (
-          <TimeButton label="Remind me at" value={settings.reminder.time} onChange={(time) => update({ reminder: { ...settings.reminder, time } })} />
+          <TimeButton label="Remind me at" value={settings.reminder.time} onChange={(time) => setReminder({ ...settings.reminder, time })} />
         ) : null}
       </Card>
 
