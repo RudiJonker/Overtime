@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Alert, Switch, Text, View } from 'react-native';
 import Constants from 'expo-constants';
+import { router } from 'expo-router';
 import { colors, fonts, spacing } from '../../theme';
 import { Button, Card, Chips, Divider, Field, Label, Muted, Screen, TimeButton } from '../../ui';
 import { useStore } from '../../store';
@@ -156,6 +157,8 @@ export default function Settings() {
         <Button title="Save a backup" icon="cloud-upload-outline" onPress={backup} />
         <Button title="Restore from backup" icon="cloud-download-outline" kind="secondary" onPress={restore} />
       </Card>
+
+      <Button title="Help & user guide" icon="help-circle-outline" kind="secondary" onPress={() => router.push('/help')} />
 
       <Muted style={{ textAlign: 'center' }}>Overtime Log {Constants.expoConfig?.version}</Muted>
     </Screen>

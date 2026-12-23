@@ -31,6 +31,7 @@ function Navigator() {
       <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
       <Stack.Screen name="day/[date]" options={{ title: 'Day' }} />
       <Stack.Screen name="time-off/edit" options={{ title: 'Time off' }} />
+      <Stack.Screen name="help" options={{ title: 'Help & user guide' }} />
     </Stack>
   );
 }
